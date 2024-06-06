@@ -60,7 +60,3 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
-
-# main.c
-main.c
-main.h

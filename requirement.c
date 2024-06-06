@@ -52,6 +52,7 @@ static int get_nb_separator(char const *str)
     return nb;
 }
 
+
 char **my_str_to_word_array_synthesis(char const *str)
 {
     char **array = malloc(sizeof(char *) * (get_nb_separator(str) + 2));

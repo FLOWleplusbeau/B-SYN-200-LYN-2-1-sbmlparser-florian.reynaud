@@ -1,0 +1,29 @@
+##
+## EPITECH PROJECT, 2024
+## B-SYN-200-LYN-2-1-sbmlparser-lorenzo.la-rocca
+## File description:
+## Makefile
+##
+
+SRC	=	src/main.c	\
+		src/readfile.c	\
+		src/utils.c	\
+		src/parser.c	\
+		requirement.c	\
+
+OBJ	=	$(SRC:.c=.o)
+
+BIN	=	SBMLparser
+
+all:	$(BIN)
+
+clean:
+	rm -rf $(OBJ)
+
+fclean:	clean
+	rm -rf $(BIN)
+
+re:	fclean	$(BIN)
+
+$(BIN):	$(OBJ)
+	gcc -o $(BIN) $(OBJ) -g3
