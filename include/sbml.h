@@ -18,7 +18,7 @@
     #define HELP_SIZE 1248
     #define SBML_BUFFER_SIZE 48000
 
-typedef struct sbml_s{
+typedef struct sbml_s {
     char **file_lines;
 }sbml_t;
 

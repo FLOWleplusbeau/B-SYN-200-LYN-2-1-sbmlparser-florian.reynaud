@@ -15,11 +15,11 @@ char *get_str_between_sep(const char *str, char sep1, char sep2)
     int j = 0;
     char *value = NULL;
 
-    for(i = 0; str[i] != sep1 && str[i] != '\0'; i++);
+    for (i = 0; str[i] != sep1 && str[i] != '\0'; i++);
     if (str[i] == '\0')
         return NULL;
     value = malloc(sizeof(char *) * strlen(str));
-    for(i += 1; str[i] != sep2 && str[i] != '\0'; i++){
+    for (i += 1; str[i] != sep2 && str[i] != '\0'; i++) {
         value[j] = str[i];
         j++;
     }
