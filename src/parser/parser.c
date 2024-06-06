@@ -6,34 +6,36 @@
 */
 
 #include "../../include/sbml.h"
-#include <stdio.h>
-#include <stdlib.h>
+
+static void free_tag_attribute(tag_attribute_t *att)
+{
+    tag_attribute_t *current = att;
+    tag_attribute_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+}
+
+static void free_tags(tag_t *tags)
+{
+    tag_t *current = tags;
+    tag_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        free_tag_attribute(current->attributes);
+        free(current);
+        current = next;
+    }
+}
 
 static void parser_free(sbml_t *parser)
 {
     free_word_array(parser->file_lines);
-}
-
-static void get_tag(sbml_t *parser, const char *line)
-{
-    char *values = get_str_between_sep(line, '<', '>');
-
-    if (values == NULL){
-        free(values);
-        return;
-    }
-    if (values[0] == '?' || values[0] == '\0' || values[0] == '/'){
-        free(values);
-        return;
-    }
-    printf("%s\n", values);
-    free(values);
-}
-
-void get_tags(sbml_t *parser)
-{
-    for (int i = 0; parser->file_lines[i]; i++)
-        get_tag(parser, parser->file_lines[i]);
+    free_tags(parser->tags);
 }
 
 int do_parser(int ac, char **av)
@@ -41,7 +43,9 @@ int do_parser(int ac, char **av)
     sbml_t parser;
 
     parser.file_lines = get_all_lines(av[1]);
+    parser.tags = NULL;
     get_tags(&parser);
+    print_tags(&parser);
     parser_free(&parser);
     return 0;
 }

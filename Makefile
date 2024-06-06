@@ -8,7 +8,9 @@
 SRC	=	src/main.c	\
 		src/readfile.c	\
 		src/utils.c	\
-		src/parser.c	\
+		src/parser/parser.c	\
+		src/parser/tags.c	\
+		src/parser/tags_word_array.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)

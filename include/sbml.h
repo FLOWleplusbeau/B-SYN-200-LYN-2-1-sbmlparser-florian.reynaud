@@ -17,18 +17,36 @@
 
     #define HELP_SIZE 1248
     #define SBML_BUFFER_SIZE 48000
+    #define TYPE_LEN 256
+
+typedef struct tag_attribute_s {
+    char type[TYPE_LEN];
+    struct tag_attribute_s *next;
+}tag_attribute_t;
+
+typedef struct tag_s {
+    char type[TYPE_LEN];
+    tag_attribute_t *attributes;
+    struct tag_s *next;
+}tag_t;
 
 typedef struct sbml_s {
     char **file_lines;
+    tag_t *tags;
 }sbml_t;
 
 int do_parser(int ac, char **av);
+
+char **my_str_to_word_array_tags(char const *str);
+void get_tags(sbml_t *parser);
+void print_tags(sbml_t *parser);
 
 char **get_all_lines(const char *filepath);
 
 void print_word_array(char **array);
 void free_word_array(char **array);
 char *get_str_between_sep(const char *str, char sep1, char sep2);
+int get_word_array_len(char **array);
 char **my_str_to_word_array_synthesis(char const *str);
 
 #endif /* !SBML_H_ */

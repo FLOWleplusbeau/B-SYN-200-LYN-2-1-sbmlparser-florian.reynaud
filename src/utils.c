@@ -37,6 +37,14 @@ void print_word_array(char **array)
         printf("%s\n", array[i]);
 }
 
+int get_word_array_len(char **array)
+{
+    int i;
+
+    for (i = 0; array[i]; i++);
+    return i;
+}
+
 void free_word_array(char **array)
 {
     for (int i = 0; array[i]; i++)
