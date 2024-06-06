@@ -11,6 +11,7 @@ SRC	=	src/main.c	\
 		src/parser/parser.c	\
 		src/parser/tags.c	\
 		src/parser/tags_word_array.c	\
+		src/parser/sort_tags.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)

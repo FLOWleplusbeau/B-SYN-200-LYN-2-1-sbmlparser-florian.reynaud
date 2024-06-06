@@ -45,6 +45,7 @@ int do_parser(int ac, char **av)
     parser.file_lines = get_all_lines(av[1]);
     parser.tags = NULL;
     get_tags(&parser);
+    merge_sort_tags(&parser.tags);
     print_tags(&parser);
     parser_free(&parser);
     return 0;

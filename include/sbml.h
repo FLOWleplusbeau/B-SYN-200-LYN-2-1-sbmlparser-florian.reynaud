@@ -40,6 +40,8 @@ int do_parser(int ac, char **av);
 char **my_str_to_word_array_tags(char const *str);
 void get_tags(sbml_t *parser);
 void print_tags(sbml_t *parser);
+void merge_sort_tags(tag_t **head_ref);
+void merge_sort_attributes(tag_attribute_t **head_ref);
 
 char **get_all_lines(const char *filepath);
 

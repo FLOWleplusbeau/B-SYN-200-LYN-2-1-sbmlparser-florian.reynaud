@@ -66,6 +66,7 @@ static void add_tag(sbml_t *parser, char **values)
     for (int i = 1; values[i]; i++) {
         add_tag_attribute(tag, values[i]);
     }
+    merge_sort_attributes(&tag->attributes);
     tag->next = parser->tags;
     parser->tags = tag;
 }
