@@ -30,3 +30,29 @@ void print_species_in_comp(sbml_t *parser, char *comp_id)
         specie = specie->next;
     }
 }
+
+static s_ref_t *get_ref_in_react(react_t *react, char *specie_id)
+{
+    s_ref_t *ref = react->react;
+
+    while (ref) {
+        if (strcmp(ref->specie_name, specie_id) == 0)
+            return ref;
+        ref = ref->next;
+    }
+    return NULL;
+}
+
+void print_react_specie(sbml_t *parser, char *specie_id)
+{
+    react_t *react = parser->react;
+    s_ref_t *ref;
+
+    printf("List of reactions consuming species %s (quantities)\n", specie_id);
+    while (react) {
+        ref = get_ref_in_react(react, specie_id);
+        if (ref)
+            printf("->%s (%i)\n", react->id, ref->stochiometry);
+        react = react->next;
+    }
+}

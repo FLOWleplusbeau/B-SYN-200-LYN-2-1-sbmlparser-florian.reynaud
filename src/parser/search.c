@@ -19,10 +19,24 @@ static int is_compartement(sbml_t *parser)
     return 0;
 }
 
+static int is_species(sbml_t *parser)
+{
+    specie_t *specie = parser->species;
+
+    while (specie) {
+        if (strcmp(specie->id, parser->id) == 0)
+            return 1;
+        specie = specie->next;
+    }
+    return 0;
+}
+
 static enum search_type get_search_type(sbml_t *parser)
 {
     if (is_compartement(parser))
         return COMPARTEMENT;
+    if (is_species(parser))
+        return SPECIES;
     return NONE;
 }
 
@@ -33,6 +47,8 @@ void do_search(sbml_t *parser)
     switch (type) {
         case COMPARTEMENT:
             return print_species_in_comp(parser, parser->id);
+        case SPECIES:
+            return print_react_specie(parser, parser->id);
         default:
             return print_species_all(parser);
     }
