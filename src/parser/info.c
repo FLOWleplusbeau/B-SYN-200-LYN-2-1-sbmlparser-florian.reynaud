@@ -45,6 +45,7 @@ int get_info(sbml_t *parser)
 {
     parse_info(parser);
     sort_info(parser);
+    do_search(parser);
     free_info(parser);
     return 0;
 }

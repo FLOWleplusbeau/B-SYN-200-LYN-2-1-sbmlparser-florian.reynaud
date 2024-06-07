@@ -15,6 +15,7 @@ SRC	=	src/main.c	\
 		src/parser/get_args.c	\
 		src/parser/info.c	\
 		src/parser/search.c	\
+		src/parser/final_print.c	\
 		src/parser/get_lines_between.c	\
 		src/parser/comp/comp.c	\
 		src/parser/comp/sort_comp.c	\

@@ -113,7 +113,10 @@ void free_react(react_t *react_head);
 void parse_react(sbml_t *parser);
 
 int get_info(sbml_t *parser);
-enum search_type get_search_type(sbml_t *parser);
+void do_search(sbml_t *parser);
+
+void print_species_all(sbml_t *parser);
+void print_species_in_comp(sbml_t *parser, char *comp_id);
 
 void print_word_array(char **array);
 void free_word_array(char **array);
