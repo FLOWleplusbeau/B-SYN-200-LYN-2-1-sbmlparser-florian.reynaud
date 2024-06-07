@@ -106,7 +106,7 @@ void merge_sort_species(specie_t **head_ref);
 
 void print_ref(s_ref_t *ref_head);
 void free_ref(s_ref_t *ref_head);
-void parse_ref(react_t *react, char **base_lines);
+void parse_ref(react_t *react, char **base_lines, int i);
 void merge_sort_refs(s_ref_t **head_ref);
 
 void print_react(react_t *react_head);

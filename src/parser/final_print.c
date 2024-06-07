@@ -84,7 +84,7 @@ static void print_react_complete(react_t *react)
 
     ref = react->react;
     while (ref) {
-        printf("%i %s",ref->stochiometry , ref->specie_name);
+        printf("%i %s", ref->stochiometry, ref->specie_name);
         if (ref->next)
             printf(" + ");
         ref = ref->next;
@@ -95,12 +95,11 @@ static void print_react_complete(react_t *react)
         printf(" -> ");
     ref = react->prod;
     while (ref) {
-        printf("%i %s",ref->stochiometry , ref->specie_name);
+        printf("%i %s", ref->stochiometry, ref->specie_name);
         if (ref->next)
             printf(" + ");
         ref = ref->next;
     }
-    printf("\n");
 }
 
 void print_react_all(sbml_t *parser, char *react_id)
@@ -109,8 +108,11 @@ void print_react_all(sbml_t *parser, char *react_id)
 
     while (react) {
         if (strcmp(react->id, react_id) == 0
-            && parser->has_flag_e)
-            return print_react_complete(react);
+            && parser->has_flag_e){
+            print_react_complete(react);
+            printf("\n");
+            return;
+        }
         if (strcmp(react->id, react_id) == 0)
             return print_react_step(react);
         react = react->next;

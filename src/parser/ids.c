@@ -42,7 +42,7 @@ static int is_ref_specie_id(s_ref_t *ref_head, char *id)
     return 0;
 }
 
-static int get_react_id_by_species_id_cond(react_t *react , char **s_ids)
+static int get_react_id_by_species_id_cond(react_t *react, char **s_ids)
 {
     for (int i = 0; s_ids[i]; i++) {
         printf("%i | %s\n", i, s_ids[i]);

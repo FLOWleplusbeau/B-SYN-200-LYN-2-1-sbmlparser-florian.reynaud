@@ -109,8 +109,21 @@ static void parse_prod(react_t *react, char **base_lines)
     free_word_array(lines);
 }
 
-void parse_ref(react_t *react, char **base_lines)
+void parse_ref(react_t *react, char **base_lines, int i)
 {
-    parse_rea(react, base_lines);
-    parse_prod(react, base_lines);
+    char **lines = malloc(sizeof(char *) * get_word_array_len(base_lines));
+    char *value;
+    int j = 0;
+
+    for (i = i + 1; base_lines[i]; i++) {
+        value = strstr(base_lines[i], "<");
+        if (strncmp(value, "</reaction>", strlen("</reaction>")) == 0)
+            break;
+        lines[j] = strdup(base_lines[i]);
+        j++;
+    }
+    lines[j] = NULL;
+    parse_rea(react, lines);
+    parse_prod(react, lines);
+    free_word_array(lines);
 }

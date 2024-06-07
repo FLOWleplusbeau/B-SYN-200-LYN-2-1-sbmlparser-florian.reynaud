@@ -46,7 +46,7 @@ static void get_reversible(react_t *react, char *value_line)
     }
 }
 
-static void add_react(sbml_t *parser, char **values, char **lines)
+static void add_react(sbml_t *parser, char **values, char **lines, int i)
 {
     react_t *react;
 
@@ -60,7 +60,7 @@ static void add_react(sbml_t *parser, char **values, char **lines)
         get_id(react, values[i]);
         get_reversible(react, values[i]);
     }
-    parse_ref(react, lines);
+    parse_ref(react, lines, i);
     react->next = parser->react;
     parser->react = react;
 }
@@ -104,7 +104,7 @@ void parse_react(sbml_t *parser)
     for (int i = 0; lines[i]; i++) {
         value = get_str_between_sep(lines[i], '<', '>');
         values = my_str_to_word_array_tags(value);
-        add_react(parser, values, lines);
+        add_react(parser, values, lines, i);
         free(value);
         free_word_array(values);
     }
