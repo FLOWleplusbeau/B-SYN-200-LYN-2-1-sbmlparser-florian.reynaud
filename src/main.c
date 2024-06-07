@@ -30,7 +30,7 @@ int main(int ac, char **av)
         return 0;
     }
     if (ac <= 1) {
-        return 1;
+        return 84;
     }
     return do_parser(ac, av);
 }
