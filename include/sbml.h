@@ -118,6 +118,7 @@ void do_search(sbml_t *parser);
 void print_species_all(sbml_t *parser);
 void print_species_in_comp(sbml_t *parser, char *comp_id);
 void print_react_specie(sbml_t *parser, char *specie_id);
+void print_react_all(sbml_t *parser, char *react_id);
 
 void print_word_array(char **array);
 void free_word_array(char **array);

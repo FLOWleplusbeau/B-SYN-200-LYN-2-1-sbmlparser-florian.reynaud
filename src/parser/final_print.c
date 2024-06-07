@@ -6,6 +6,7 @@
 */
 
 #include "../../include/sbml.h"
+#include <stdio.h>
 #include <string.h>
 
 void print_species_all(sbml_t *parser)
@@ -53,6 +54,35 @@ void print_react_specie(sbml_t *parser, char *specie_id)
         ref = get_ref_in_react(react, specie_id);
         if (ref)
             printf("->%s (%i)\n", react->id, ref->stochiometry);
+        react = react->next;
+    }
+}
+
+static void print_react_step(react_t *react)
+{
+    s_ref_t *ref;
+
+    printf("List of reactants of reaction %s\n", react->id);
+    ref = react->react;
+    while (ref) {
+        printf("->%s\n", ref->specie_name);
+        ref = ref->next;
+    }
+    printf("List of products of reaction %s\n", react->id);
+    ref = react->prod;
+    while (ref) {
+        printf("->%s\n", ref->specie_name);
+        ref = ref->next;
+    }
+}
+
+void print_react_all(sbml_t *parser, char *react_id)
+{
+    react_t *react = parser->react;
+
+    while (react) {
+        if (strcmp(react->id, react_id) == 0)
+            return print_react_step(react);
         react = react->next;
     }
 }
