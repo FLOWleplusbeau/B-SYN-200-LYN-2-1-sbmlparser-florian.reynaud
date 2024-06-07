@@ -108,6 +108,8 @@ void print_react_all(sbml_t *parser, char *react_id)
 {
     react_t *react = parser->react;
 
+    if (parser->json)
+        return json_reaction(parser, react_id);
     while (react) {
         if (strcmp(react->id, react_id) == 0
             && parser->has_flag_e){

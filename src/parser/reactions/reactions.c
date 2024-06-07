@@ -65,6 +65,18 @@ static void add_react(sbml_t *parser, char **values, char **lines, int i)
     parser->react = react;
 }
 
+react_t *get_react_by_id(react_t *react_head, char *id)
+{
+    react_t *react = react_head;
+
+    while (react) {
+        if (strcmp(react->id, id) == 0)
+            return react;
+        react = react->next;
+    }
+    return NULL;
+}
+
 void print_react(react_t *react_head)
 {
     react_t *react = react_head;

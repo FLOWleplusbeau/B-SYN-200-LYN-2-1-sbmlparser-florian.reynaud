@@ -113,6 +113,7 @@ void merge_sort_refs(s_ref_t **head_ref);
 void print_react(react_t *react_head);
 void free_react(react_t *react_head);
 void parse_react(sbml_t *parser);
+react_t *get_react_by_id(react_t *react_head, char *id);
 
 int get_info(sbml_t *parser);
 void do_search(sbml_t *parser);
@@ -125,6 +126,9 @@ void merge_sort_react(react_t **head_ref);
 
 char **get_specie_id_by_comp(specie_t *specie_head, char *comp_id);
 char **get_react_id_by_species_id(react_t *react_head, char **s_ids);
+char **get_specie_id_by_react(specie_t *specie_head, react_t *react);
+char **get_comp_id_by_species_ids(comp_t *comp_head, char **s_ids,
+    sbml_t *parser);
 
 void json_compartment_list(comp_t *comp_head, char *id, char **ids);
 void json_species_list(specie_t *specie_head, char *id, char **ids);
@@ -132,6 +136,7 @@ void json_reactions_list(react_t *react_head, char *id, char **ids);
 
 void json_comp(sbml_t *parser, char *id_comp);
 void json_specie(sbml_t *parser, char *id_specie);
+void json_reaction(sbml_t *parser, char *reaction_id);
 
 void print_word_array(char **array);
 void free_word_array(char **array);
