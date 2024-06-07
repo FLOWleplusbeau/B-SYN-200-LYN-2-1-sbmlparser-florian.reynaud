@@ -17,8 +17,17 @@ static void parse_info(sbml_t *parser)
 
 static void sort_info(sbml_t *parser)
 {
+    react_t *react;
+
     merge_sort_comp(&parser->comp);
     merge_sort_species(&parser->species);
+    merge_sort_react(&parser->react);
+    react = parser->react;
+    while (react) {
+        merge_sort_refs(&react->react);
+        merge_sort_refs(&react->prod);
+        react = react->next;
+    }
 }
 
 static void free_info(sbml_t *parser)

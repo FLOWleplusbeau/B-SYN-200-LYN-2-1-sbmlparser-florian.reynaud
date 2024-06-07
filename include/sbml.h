@@ -107,6 +107,7 @@ void merge_sort_species(specie_t **head_ref);
 void print_ref(s_ref_t *ref_head);
 void free_ref(s_ref_t *ref_head);
 void parse_ref(react_t *react, char **base_lines);
+void merge_sort_refs(s_ref_t **head_ref);
 
 void print_react(react_t *react_head);
 void free_react(react_t *react_head);
@@ -119,6 +120,7 @@ void print_species_all(sbml_t *parser);
 void print_species_in_comp(sbml_t *parser, char *comp_id);
 void print_react_specie(sbml_t *parser, char *specie_id);
 void print_react_all(sbml_t *parser, char *react_id);
+void merge_sort_react(react_t **head_ref);
 
 void print_word_array(char **array);
 void free_word_array(char **array);

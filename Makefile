@@ -23,6 +23,8 @@ SRC	=	src/main.c	\
 		src/parser/species/sort_species.c	\
 		src/parser/reactions/reactions.c	\
 		src/parser/reactions/refs.c	\
+		src/parser/reactions/sort_reactions.c	\
+		src/parser/reactions/sort_refs.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)
