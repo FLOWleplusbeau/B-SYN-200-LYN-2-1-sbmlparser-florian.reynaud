@@ -23,7 +23,7 @@ char *get_str_between_sep(const char *str, char sep1, char sep2)
         value[j] = str[i];
         j++;
     }
-    value[j + 1] = '\0';
+    value[j] = '\0';
     if (str[i] == '\0') {
         free(value);
         return NULL;

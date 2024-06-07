@@ -1,0 +1,40 @@
+/*
+** EPITECH PROJECT, 2024
+** B-SYN-200-LYN-2-1-sbmlparser-florian.reynaud
+** File description:
+** info
+*/
+
+#include "../../include/sbml.h"
+#include <stdio.h>
+
+static void parse_info(sbml_t *parser)
+{
+    parse_comp(parser);
+}
+
+static void sort_info(sbml_t *parser)
+{
+    return;
+}
+
+static void free_info(sbml_t *parser)
+{
+    free_comp(parser->comp);
+}
+
+static void print_info(sbml_t *parser)
+{
+    printf("Compartement list:\n\n");
+    print_comp(parser->comp);
+    printf("========\n");
+}
+
+int get_info(sbml_t *parser)
+{
+    parse_info(parser);
+    sort_info(parser);
+    print_info(parser);
+    free_info(parser);
+    return 0;
+}

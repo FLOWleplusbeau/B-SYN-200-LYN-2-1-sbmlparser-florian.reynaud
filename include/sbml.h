@@ -66,12 +66,16 @@ typedef struct sbml_s {
     int has_flag_e;
     int json;
     char id[TYPE_LEN];
+    comp_t *comp;
+    specie_t *species;
+    react_t *react;
     tag_t *tags;
 }sbml_t;
 
 int get_args(sbml_t *parser, int ac, char **av);
 void print_args(sbml_t *parser);
 int do_parser(int ac, char **av);
+char **get_lines_between(char **lines, char *sep1, char *sep2);
 
 char **my_str_to_word_array_tags(char const *str);
 void get_tags(sbml_t *parser);
@@ -81,6 +85,12 @@ void merge_sort_attributes(tag_attribute_t **head_ref);
 void free_tags(tag_t *tags);
 
 char **get_all_lines(const char *filepath);
+
+void parse_comp(sbml_t *parser);
+void free_comp(comp_t *comp_head);
+void print_comp(comp_t *comp_head);
+
+int get_info(sbml_t *parser);
 
 void print_word_array(char **array);
 void free_word_array(char **array);

@@ -13,6 +13,9 @@ SRC	=	src/main.c	\
 		src/tags/tags_word_array.c	\
 		src/tags/sort_tags.c	\
 		src/parser/get_args.c	\
+		src/parser/info.c	\
+		src/parser/get_lines_between.c	\
+		src/parser/comp/comp.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)
