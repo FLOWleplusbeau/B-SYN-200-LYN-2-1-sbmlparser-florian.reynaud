@@ -30,6 +30,36 @@ typedef struct tag_s {
     struct tag_s *next;
 }tag_t;
 
+typedef struct comp_s {
+    char name[TYPE_LEN];
+    char id[TYPE_LEN];
+    struct comp_s *next;
+}comp_t;
+
+typedef struct specie_s {
+    char comp_name[TYPE_LEN];
+    comp_t *comp;
+    char name[TYPE_LEN];
+    char id[TYPE_LEN];
+    struct specie_s *next;
+}specie_t;
+
+typedef struct s_ref_s {
+    char specie_name[TYPE_LEN];
+    specie_t *specie;
+    int stochiometry;
+    struct s_ref_s *next;
+}s_ref_t;
+
+typedef struct react_s {
+    int reversible;
+    char name[TYPE_LEN];
+    char id[TYPE_LEN];
+    s_ref_t *react;
+    s_ref_t *prod;
+    struct react_s *next;
+}react_t;
+
 typedef struct sbml_s {
     char **file_lines;
     int has_flag_i;
