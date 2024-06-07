@@ -11,6 +11,7 @@
 static void parse_info(sbml_t *parser)
 {
     parse_comp(parser);
+    parse_specie(parser);
 }
 
 static void sort_info(sbml_t *parser)
@@ -21,12 +22,16 @@ static void sort_info(sbml_t *parser)
 static void free_info(sbml_t *parser)
 {
     free_comp(parser->comp);
+    free_specie(parser->species);
 }
 
 static void print_info(sbml_t *parser)
 {
     printf("Compartement list:\n\n");
     print_comp(parser->comp);
+    printf("========\n");
+    printf("Species list:\n\n");
+    print_specie(parser->species);
     printf("========\n");
 }
 

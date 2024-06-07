@@ -51,9 +51,21 @@ void print_comp(comp_t *comp_head)
     comp_t *comp = comp_head;
 
     while (comp) {
-        printf("name = %s\nid = %s\n\n", comp->name,comp->id);
+        printf("name = %s\nid = %s\n\n", comp->name, comp->id);
         comp = comp->next;
     }
+}
+
+comp_t *get_comp_by_id(comp_t *comp_head, char *id)
+{
+    comp_t *comp = comp_head;
+
+    while (comp) {
+        if (strcmp(id, comp->id) == 0)
+            return comp;
+        comp = comp->next;
+    }
+    return comp;
 }
 
 void free_comp(comp_t *comp_head)

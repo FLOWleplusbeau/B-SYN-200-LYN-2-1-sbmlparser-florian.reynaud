@@ -89,6 +89,11 @@ char **get_all_lines(const char *filepath);
 void parse_comp(sbml_t *parser);
 void free_comp(comp_t *comp_head);
 void print_comp(comp_t *comp_head);
+comp_t *get_comp_by_id(comp_t *comp_head, char *id);
+
+void print_specie(specie_t *specie_head);
+void free_specie(specie_t *specie_head);
+void parse_specie(sbml_t *parser);
 
 int get_info(sbml_t *parser);
 

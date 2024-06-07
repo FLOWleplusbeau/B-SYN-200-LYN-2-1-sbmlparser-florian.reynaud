@@ -7,6 +7,14 @@
 
 #include "../../include/sbml.h"
 
+static void handle_between(int in_between, char **between, char *line, int *j)
+{
+    if (in_between) {
+        between[*j] = strdup(line);
+        *j = *j + 1;
+    }
+}
+
 char **get_lines_between(char **lines, char *sep1, char *sep2)
 {
     char **between = malloc(sizeof(char *) * (get_word_array_len(lines) + 1));
@@ -16,12 +24,11 @@ char **get_lines_between(char **lines, char *sep1, char *sep2)
 
     for (int i = 0; lines[i]; i++) {
         values = get_str_between_sep(lines[i], '<', '>');
-        if (in_between && strncmp(sep2, values, strlen(sep2)) == 0)
+        if (in_between && strncmp(sep2, values, strlen(sep2)) == 0){
+            free(values);
             break;
-        if (in_between) {
-            between[j] = strdup(lines[i]);
-            j++;
         }
+        handle_between(in_between, between, lines[i], &j);
         if (!in_between && strncmp(sep1, values, strlen(sep1)) == 0)
             in_between = 1;
         free(values);
