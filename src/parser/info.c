@@ -12,6 +12,7 @@ static void parse_info(sbml_t *parser)
 {
     parse_comp(parser);
     parse_specie(parser);
+    parse_react(parser);
 }
 
 static void sort_info(sbml_t *parser)
@@ -23,6 +24,7 @@ static void free_info(sbml_t *parser)
 {
     free_comp(parser->comp);
     free_specie(parser->species);
+    free_react(parser->react);
 }
 
 static void print_info(sbml_t *parser)
@@ -32,6 +34,9 @@ static void print_info(sbml_t *parser)
     printf("========\n");
     printf("Species list:\n\n");
     print_specie(parser->species);
+    printf("========\n");
+    printf("Reactions list:\n\n");
+    print_react(parser->react);
     printf("========\n");
 }
 

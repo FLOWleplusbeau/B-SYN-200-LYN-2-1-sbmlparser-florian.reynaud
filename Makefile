@@ -17,6 +17,8 @@ SRC	=	src/main.c	\
 		src/parser/get_lines_between.c	\
 		src/parser/comp/comp.c	\
 		src/parser/species/species.c	\
+		src/parser/reactions/reactions.c	\
+		src/parser/reactions/refs.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)

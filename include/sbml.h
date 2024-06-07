@@ -95,6 +95,15 @@ void print_specie(specie_t *specie_head);
 void free_specie(specie_t *specie_head);
 void parse_specie(sbml_t *parser);
 
+void print_ref(s_ref_t *ref_head);
+void free_ref(s_ref_t *ref_head);
+void parse_ref(react_t *react, char **base_lines);
+
+void print_react(react_t *react_head);
+void free_react(react_t *react_head);
+void parse_react(sbml_t *parser);
+
+
 int get_info(sbml_t *parser);
 
 void print_word_array(char **array);
