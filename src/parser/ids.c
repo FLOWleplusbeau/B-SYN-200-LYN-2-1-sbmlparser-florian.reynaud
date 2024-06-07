@@ -33,8 +33,6 @@ static int is_ref_specie_id(s_ref_t *ref_head, char *id)
     s_ref_t *ref = ref_head;
 
     while (ref) {
-        printf("ref: %s\n", ref->specie_name);
-        printf("id  : %s\n", id);
         if (strcmp(ref->specie_name, id) == 0)
             return 1;
         ref = ref->next;
@@ -45,8 +43,6 @@ static int is_ref_specie_id(s_ref_t *ref_head, char *id)
 static int get_react_id_by_species_id_cond(react_t *react, char **s_ids)
 {
     for (int i = 0; s_ids[i]; i++) {
-        printf("%i | %s\n", i, s_ids[i]);
-        printf("%s\n\n", react->id);
         if (is_ref_specie_id(react->react, s_ids[i]))
             return 1;
         if (is_ref_specie_id(react->prod, s_ids[i]))

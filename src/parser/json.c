@@ -25,6 +25,17 @@ static int comp_list_cond(comp_t *comp, char *id, char **ids)
     return 0;
 }
 
+static void single_json_compartment(comp_t *comp)
+{
+    printf("\t{\n");
+    printf("\t\t\"id\": \"%s\",\n", comp->id);
+    printf("\t\t\"name\": \"%s\",\n", comp->name);
+    printf("\t}");
+    if (comp->next)
+        printf(",");
+    printf("\n");
+}
+
 static void compartment_list(comp_t *comp_head, char *id, char **ids)
 {
     comp_t *comp = comp_head;
@@ -32,13 +43,7 @@ static void compartment_list(comp_t *comp_head, char *id, char **ids)
     printf("\"listOfCompartments\": [\n");
     while (comp) {
         if (comp_list_cond(comp, id, ids)) {
-            printf("\t{\n");
-            printf("\t\t\"id\": \"%s\",\n", comp->id);
-            printf("\t\t\"name\": \"%s\",\n", comp->name);
-            printf("\t}");
-            if (comp->next)
-                printf(",");
-            printf("\n");
+            single_json_compartment(comp);
         }
         comp = comp->next;
     }
@@ -61,6 +66,18 @@ static int species_list_cond(specie_t *specie, char *id, char **ids)
     return 0;
 }
 
+static void single_json_specie(specie_t *specie)
+{
+    printf("\t{\n");
+    printf("\t\t\"compartment\": \"%s\",\n", specie->comp_name);
+    printf("\t\t\"id\": \"%s\",\n", specie->id);
+    printf("\t\t\"name\": \"%s\",\n", specie->name);
+    printf("\t}");
+    if (specie->next)
+        printf(",");
+    printf("\n");
+}
+
 static void species_list(specie_t *specie_head, char *id, char **ids)
 {
     specie_t *specie = specie_head;
@@ -68,14 +85,7 @@ static void species_list(specie_t *specie_head, char *id, char **ids)
     printf("\"listOfSpecies\": [\n");
     while (specie) {
         if (species_list_cond(specie, id, ids)) {
-            printf("\t{\n");
-            printf("\t\t\"compartment\": \"%s\",\n", specie->comp_name);
-            printf("\t\t\"id\": \"%s\",\n", specie->id);
-            printf("\t\t\"name\": \"%s\",\n", specie->name);
-            printf("\t}");
-            if (specie->next)
-                printf(",");
-            printf("\n");
+            single_json_specie(specie);
         }
         specie = specie->next;
     }
@@ -98,6 +108,18 @@ static int reactions_list_cond(react_t *react, char *id, char **ids)
     return 0;
 }
 
+static void single_json_react(react_t *react)
+{
+    printf("\t{\n");
+    printf("\t\t\"id\": \"%s\",\n", react->id);
+    printf("\t\t\"name\": \"%s\",\n", react->name);
+    printf("\t\t\"reversible\": \"%i\",\n", react->reversible);
+    printf("\t}");
+    if (react->next)
+        printf(",");
+    printf("\n");
+}
+
 static void reactions_list(react_t *react_head, char *id, char **ids)
 {
     react_t *react = react_head;
@@ -105,14 +127,7 @@ static void reactions_list(react_t *react_head, char *id, char **ids)
     printf("\"listOfReactions\": [\n");
     while (react) {
         if (reactions_list_cond(react, id, ids)) {
-            printf("\t{\n");
-            printf("\t\t\"id\": \"%s\",\n", react->id);
-            printf("\t\t\"name\": \"%s\",\n", react->name);
-            printf("\t\t\"reversible\": \"%i\",\n", react->reversible);
-            printf("\t}");
-            if (react->next)
-                printf(",");
-            printf("\n");
+            single_json_react(react);
         }
         react = react->next;
     }
@@ -133,7 +148,6 @@ void json_comp(sbml_t *parser, char *id_comp)
     printf(",\n");
     species_list(parser->species, NULL, species_id);
     printf("\n}\n");
-    print_word_array(reactions_id);
     free_word_array(species_id);
     free_word_array(reactions_id);
 }
