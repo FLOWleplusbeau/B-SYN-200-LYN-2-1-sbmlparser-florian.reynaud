@@ -9,9 +9,9 @@ SRC	=	src/main.c	\
 		src/readfile.c	\
 		src/utils.c	\
 		src/parser/parser.c	\
-		src/parser/tags.c	\
-		src/parser/tags_word_array.c	\
-		src/parser/sort_tags.c	\
+		src/tags/tags.c	\
+		src/tags/tags_word_array.c	\
+		src/tags/sort_tags.c	\
 		src/parser/get_args.c	\
 		requirement.c	\
 

@@ -48,6 +48,7 @@ void get_tags(sbml_t *parser);
 void print_tags(sbml_t *parser);
 void merge_sort_tags(tag_t **head_ref);
 void merge_sort_attributes(tag_attribute_t **head_ref);
+void free_tags(tag_t *tags);
 
 char **get_all_lines(const char *filepath);
 

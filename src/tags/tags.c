@@ -112,3 +112,28 @@ void print_tags(sbml_t *parser)
         tag = tag->next;
     }
 }
+
+static void free_tag_attribute(tag_attribute_t *att)
+{
+    tag_attribute_t *current = att;
+    tag_attribute_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+}
+
+void free_tags(tag_t *tags)
+{
+    tag_t *current = tags;
+    tag_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        free_tag_attribute(current->attributes);
+        free(current);
+        current = next;
+    }
+}
