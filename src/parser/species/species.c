@@ -60,6 +60,18 @@ static void add_specie(sbml_t *parser, char **values)
     parser->species = specie;
 }
 
+specie_t *get_specie_by_id(specie_t *specie_head, char *id)
+{
+    specie_t *specie = specie_head;
+
+    while (specie) {
+        if (strcmp(specie->id, id) == 0)
+            return specie;
+        specie = specie->next;
+    }
+    return NULL;
+}
+
 void print_specie(specie_t *specie_head)
 {
     specie_t *specie = specie_head;

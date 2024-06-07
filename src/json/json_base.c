@@ -112,11 +112,11 @@ static void single_json_react(react_t *react)
 {
     printf("\t{\n");
     printf("\t\t\"id\": \"%s\",\n", react->id);
-    printf("\t\t\"name\": \"%s\"\n", react->name);
+    printf("\t\t\"name\": \"%s\",\n", react->name);
     if (react->reversible)
-        printf("\t\t\"reversible\": \"true\",\n");
+        printf("\t\t\"reversible\": \"true\"\n");
     else
-        printf("\t\t\"reversible\": \"false\",\n");
+        printf("\t\t\"reversible\": \"false\"\n");
     printf("\t}");
     if (react->next)
         printf(",");

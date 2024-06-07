@@ -51,6 +51,8 @@ void print_react_specie(sbml_t *parser, char *specie_id)
     react_t *react = parser->react;
     s_ref_t *ref;
 
+    if (parser->json)
+        return json_specie(parser, specie_id);
     printf("List of reactions consuming species %s (quantities)\n", specie_id);
     while (react) {
         ref = get_ref_in_react(react, specie_id);

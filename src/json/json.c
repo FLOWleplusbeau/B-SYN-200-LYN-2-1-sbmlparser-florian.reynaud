@@ -7,6 +7,7 @@
 
 #include "../../include/sbml.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void json_comp(sbml_t *parser, char *id_comp)
@@ -25,4 +26,27 @@ void json_comp(sbml_t *parser, char *id_comp)
     printf("\n}\n");
     free_word_array(species_id);
     free_word_array(reactions_id);
+}
+
+void json_specie(sbml_t *parser, char *id_specie)
+{
+    specie_t *specie = get_specie_by_id(parser->species, id_specie);
+    char **reactions_id;
+    char **species_id;
+
+    if (!specie)
+        return;
+    species_id = malloc(sizeof(char *) * 2);
+    species_id[0] = strdup(id_specie);
+    species_id[1] = NULL;
+    reactions_id = get_react_id_by_species_id(parser->react, species_id);
+    printf("{\n");
+    json_compartment_list(parser->comp, specie->comp_name, NULL);
+    printf(",\n");
+    json_species_list(parser->species, id_specie, NULL);
+    printf(",\n");
+    json_reactions_list(parser->react, NULL, reactions_id);
+    printf("\n}\n");
+    free_word_array(reactions_id);
+    free_word_array(species_id);
 }
