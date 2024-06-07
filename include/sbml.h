@@ -125,6 +125,9 @@ void merge_sort_react(react_t **head_ref);
 char **get_specie_id_by_comp(specie_t *specie_head, char *comp_id);
 char **get_react_id_by_species_id(react_t *react_head, char **s_ids);
 
+void json_compartment_list(comp_t *comp_head, char *id, char **ids);
+void json_species_list(specie_t *specie_head, char *id, char **ids);
+void json_reactions_list(react_t *react_head, char *id, char **ids);
 void json_comp(sbml_t *parser, char *id_comp);
 
 void print_word_array(char **array);

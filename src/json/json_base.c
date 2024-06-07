@@ -29,14 +29,14 @@ static void single_json_compartment(comp_t *comp)
 {
     printf("\t{\n");
     printf("\t\t\"id\": \"%s\",\n", comp->id);
-    printf("\t\t\"name\": \"%s\",\n", comp->name);
+    printf("\t\t\"name\": \"%s\"\n", comp->name);
     printf("\t}");
     if (comp->next)
         printf(",");
     printf("\n");
 }
 
-static void compartment_list(comp_t *comp_head, char *id, char **ids)
+void json_compartment_list(comp_t *comp_head, char *id, char **ids)
 {
     comp_t *comp = comp_head;
 
@@ -71,14 +71,14 @@ static void single_json_specie(specie_t *specie)
     printf("\t{\n");
     printf("\t\t\"compartment\": \"%s\",\n", specie->comp_name);
     printf("\t\t\"id\": \"%s\",\n", specie->id);
-    printf("\t\t\"name\": \"%s\",\n", specie->name);
+    printf("\t\t\"name\": \"%s\"\n", specie->name);
     printf("\t}");
     if (specie->next)
         printf(",");
     printf("\n");
 }
 
-static void species_list(specie_t *specie_head, char *id, char **ids)
+void json_species_list(specie_t *specie_head, char *id, char **ids)
 {
     specie_t *specie = specie_head;
 
@@ -112,15 +112,18 @@ static void single_json_react(react_t *react)
 {
     printf("\t{\n");
     printf("\t\t\"id\": \"%s\",\n", react->id);
-    printf("\t\t\"name\": \"%s\",\n", react->name);
-    printf("\t\t\"reversible\": \"%i\",\n", react->reversible);
+    printf("\t\t\"name\": \"%s\"\n", react->name);
+    if (react->reversible)
+        printf("\t\t\"reversible\": \"true\",\n");
+    else
+        printf("\t\t\"reversible\": \"false\",\n");
     printf("\t}");
     if (react->next)
         printf(",");
     printf("\n");
 }
 
-static void reactions_list(react_t *react_head, char *id, char **ids)
+void json_reactions_list(react_t *react_head, char *id, char **ids)
 {
     react_t *react = react_head;
 
@@ -132,22 +135,4 @@ static void reactions_list(react_t *react_head, char *id, char **ids)
         react = react->next;
     }
     printf("]");
-}
-
-void json_comp(sbml_t *parser, char *id_comp)
-{
-    char **species_id;
-    char **reactions_id;
-
-    species_id = get_specie_id_by_comp(parser->species, id_comp);
-    reactions_id = get_react_id_by_species_id(parser->react, species_id);
-    printf("{\n");
-    compartment_list(parser->comp, id_comp, NULL);
-    printf(",\n");
-    reactions_list(parser->react, NULL, reactions_id);
-    printf(",\n");
-    species_list(parser->species, NULL, species_id);
-    printf("\n}\n");
-    free_word_array(species_id);
-    free_word_array(reactions_id);
 }
