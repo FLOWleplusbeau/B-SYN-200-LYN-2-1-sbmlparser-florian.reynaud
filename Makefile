@@ -28,6 +28,7 @@ SRC	=	src/main.c	\
 		src/parser/ids.c	\
 		src/json/json.c	\
 		src/json/json_base.c	\
+		src/json/json_refs.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)

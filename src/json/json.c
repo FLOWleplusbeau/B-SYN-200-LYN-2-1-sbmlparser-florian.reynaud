@@ -54,18 +54,12 @@ void json_specie(sbml_t *parser, char *id_specie)
 void json_reaction(sbml_t *parser, char *reaction_id)
 {
     react_t *react = get_react_by_id(parser->react, reaction_id);
-    char **species_id;
-    char **comp_id;
 
     if (!react)
         return;
-    species_id = get_specie_id_by_react(parser->species, react);
-    comp_id = get_comp_id_by_species_ids(parser->comp, species_id, parser);
     printf("{\n");
-    json_species_list(parser->species, NULL, species_id);
+    json_reactants_list(react);
     printf(",\n");
-    json_reactions_list(parser->react, reaction_id, NULL);
+    json_products_list(react);
     printf("\n}\n");
-    free_word_array(species_id);
-    free_word_array(comp_id);
 }

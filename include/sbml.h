@@ -133,6 +133,8 @@ char **get_comp_id_by_species_ids(comp_t *comp_head, char **s_ids,
 void json_compartment_list(comp_t *comp_head, char *id, char **ids);
 void json_species_list(specie_t *specie_head, char *id, char **ids);
 void json_reactions_list(react_t *react_head, char *id, char **ids);
+void json_reactants_list(react_t *react);
+void json_products_list(react_t *react);
 
 void json_comp(sbml_t *parser, char *id_comp);
 void json_specie(sbml_t *parser, char *id_specie);
