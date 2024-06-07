@@ -3,15 +3,17 @@
 <model name="Homo sapiens Glycolysis" id="Pathway146">
     <listOfCompartments>
         <compartment name="Homo sapiens, Cell, Cytosol" id="Cytosol"/>
+        <compartment name="Homo sapiens, Cell, Pilote" id="Pio"/>
     </listOfCompartments>
     <listOfSpecies>
         <species compartment="Cytosol" name="Adenosine diphosphate" id="Compound1034"/>
         <species compartment="Cytosol" name="Glucose 6-phosphate" id="Compound1083"/>
         <species compartment="Cytosol" name="Alpha-D-Glucose" id="Compound1851"/>
         <species compartment="Cytosol" name="Adenosine triphosphate" id="Compound414"/>
+        <species compartment="Pio" name="Adenosine triphosphate" id="Compound64"/>
     </listOfSpecies>
     <listOfReactions>
-        <reaction reversible="true" name="Hexokinase-3" id="Reaction1232">
+        <reaction reversible="false" name="Hexokinase-3" id="Reaction1232">
             <listOfReactants>
                 <speciesReference stoichiometry="1" species="Compound1851"/>
                 <speciesReference stoichiometry="1" species="Compound414"/>
@@ -20,7 +22,15 @@
                 <speciesReference stoichiometry="1" species="Compound1083"/>
                 <speciesReference stoichiometry="1" species="Compound1034"/>
             </listOfProducts>
-        </reaction >
+        </reaction>
+        <reaction reversible="true" name="sfs-3" id="Reaction12">
+            <listOfReactants>
+                <speciesReference stoichiometry="1" species="Compound64"/>
+            </listOfReactants>
+            <listOfProducts>
+                <speciesReference stoichiometry="1" species="Compound64"/>
+            </listOfProducts>
+        </reaction>
     </listOfReactions>
 </model>
 </sbml>

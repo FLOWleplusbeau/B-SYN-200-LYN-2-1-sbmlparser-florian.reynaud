@@ -6,9 +6,6 @@
 */
 
 #include "../../include/sbml.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 static void parser_free(sbml_t *parser)
 {

@@ -24,6 +24,8 @@ void print_species_in_comp(sbml_t *parser, char *comp_id)
 {
     specie_t *specie = parser->species;
 
+    if (parser->json)
+        return json_comp(parser, comp_id);
     printf("List of species in compartment %s\n", comp_id);
     while (specie) {
         if (strcmp(specie->comp_name, comp_id) == 0)
@@ -76,11 +78,39 @@ static void print_react_step(react_t *react)
     }
 }
 
+static void print_react_complete(react_t *react)
+{
+    s_ref_t *ref;
+
+    ref = react->react;
+    while (ref) {
+        printf("%i %s",ref->stochiometry , ref->specie_name);
+        if (ref->next)
+            printf(" + ");
+        ref = ref->next;
+    }
+    if (react->reversible)
+        printf(" <-> ");
+    else
+        printf(" -> ");
+    ref = react->prod;
+    while (ref) {
+        printf("%i %s",ref->stochiometry , ref->specie_name);
+        if (ref->next)
+            printf(" + ");
+        ref = ref->next;
+    }
+    printf("\n");
+}
+
 void print_react_all(sbml_t *parser, char *react_id)
 {
     react_t *react = parser->react;
 
     while (react) {
+        if (strcmp(react->id, react_id) == 0
+            && parser->has_flag_e)
+            return print_react_complete(react);
         if (strcmp(react->id, react_id) == 0)
             return print_react_step(react);
         react = react->next;

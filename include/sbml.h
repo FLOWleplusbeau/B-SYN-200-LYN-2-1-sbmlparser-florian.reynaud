@@ -122,6 +122,11 @@ void print_react_specie(sbml_t *parser, char *specie_id);
 void print_react_all(sbml_t *parser, char *react_id);
 void merge_sort_react(react_t **head_ref);
 
+char **get_specie_id_by_comp(specie_t *specie_head, char *comp_id);
+char **get_react_id_by_species_id(react_t *react_head, char **s_ids);
+
+void json_comp(sbml_t *parser, char *id_comp);
+
 void print_word_array(char **array);
 void free_word_array(char **array);
 char *get_str_between_sep(const char *str, char sep1, char sep2);

@@ -25,6 +25,8 @@ SRC	=	src/main.c	\
 		src/parser/reactions/refs.c	\
 		src/parser/reactions/sort_reactions.c	\
 		src/parser/reactions/sort_refs.c	\
+		src/parser/json.c	\
+		src/parser/ids.c	\
 		requirement.c	\
 
 OBJ	=	$(SRC:.c=.o)
