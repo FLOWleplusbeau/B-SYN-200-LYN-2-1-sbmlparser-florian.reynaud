@@ -32,9 +32,15 @@ typedef struct tag_s {
 
 typedef struct sbml_s {
     char **file_lines;
+    int has_flag_i;
+    int has_flag_e;
+    int json;
+    char id[TYPE_LEN];
     tag_t *tags;
 }sbml_t;
 
+int get_args(sbml_t *parser, int ac, char **av);
+void print_args(sbml_t *parser);
 int do_parser(int ac, char **av);
 
 char **my_str_to_word_array_tags(char const *str);

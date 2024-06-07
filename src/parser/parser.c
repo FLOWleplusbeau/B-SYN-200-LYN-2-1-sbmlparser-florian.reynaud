@@ -6,6 +6,8 @@
 */
 
 #include "../../include/sbml.h"
+#include <stdio.h>
+#include <string.h>
 
 static void free_tag_attribute(tag_attribute_t *att)
 {
@@ -42,11 +44,21 @@ int do_parser(int ac, char **av)
 {
     sbml_t parser;
 
-    parser.file_lines = get_all_lines(av[1]);
     parser.tags = NULL;
-    get_tags(&parser);
-    merge_sort_tags(&parser.tags);
-    print_tags(&parser);
+    parser.has_flag_e = 0;
+    parser.has_flag_i = 0;
+    parser.json = 0;
+    if (get_args(&parser, ac, av)){
+        printf("nope\n");
+        return 84;
+    }
+    print_args(&parser);
+    parser.file_lines = get_all_lines(av[1]);
+    if (!parser.has_flag_i) {
+        get_tags(&parser);
+        merge_sort_tags(&parser.tags);
+        print_tags(&parser);
+    }
     parser_free(&parser);
     return 0;
 }
