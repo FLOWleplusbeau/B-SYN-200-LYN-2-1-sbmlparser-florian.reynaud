@@ -14,9 +14,12 @@ SRC	=	src/main.c	\
 		src/tags/sort_tags.c	\
 		src/parser/get_args.c	\
 		src/parser/info.c	\
+		src/parser/search.c	\
 		src/parser/get_lines_between.c	\
 		src/parser/comp/comp.c	\
+		src/parser/comp/sort_comp.c	\
 		src/parser/species/species.c	\
+		src/parser/species/sort_species.c	\
 		src/parser/reactions/reactions.c	\
 		src/parser/reactions/refs.c	\
 		requirement.c	\

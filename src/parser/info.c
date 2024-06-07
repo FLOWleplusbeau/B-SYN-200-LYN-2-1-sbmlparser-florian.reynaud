@@ -17,7 +17,8 @@ static void parse_info(sbml_t *parser)
 
 static void sort_info(sbml_t *parser)
 {
-    return;
+    merge_sort_comp(&parser->comp);
+    merge_sort_species(&parser->species);
 }
 
 static void free_info(sbml_t *parser)
@@ -44,7 +45,6 @@ int get_info(sbml_t *parser)
 {
     parse_info(parser);
     sort_info(parser);
-    print_info(parser);
     free_info(parser);
     return 0;
 }

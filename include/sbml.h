@@ -19,6 +19,13 @@
     #define SBML_BUFFER_SIZE 48000
     #define TYPE_LEN 256
 
+enum search_type {
+    NONE = 0,
+    COMPARTEMENT,
+    SPECIES,
+    REACTION
+};
+
 typedef struct tag_attribute_s {
     char type[TYPE_LEN];
     struct tag_attribute_s *next;
@@ -90,10 +97,12 @@ void parse_comp(sbml_t *parser);
 void free_comp(comp_t *comp_head);
 void print_comp(comp_t *comp_head);
 comp_t *get_comp_by_id(comp_t *comp_head, char *id);
+void merge_sort_comp(comp_t **head_ref);
 
 void print_specie(specie_t *specie_head);
 void free_specie(specie_t *specie_head);
 void parse_specie(sbml_t *parser);
+void merge_sort_species(specie_t **head_ref);
 
 void print_ref(s_ref_t *ref_head);
 void free_ref(s_ref_t *ref_head);
@@ -103,8 +112,8 @@ void print_react(react_t *react_head);
 void free_react(react_t *react_head);
 void parse_react(sbml_t *parser);
 
-
 int get_info(sbml_t *parser);
+enum search_type get_search_type(sbml_t *parser);
 
 void print_word_array(char **array);
 void free_word_array(char **array);
