@@ -5,7 +5,7 @@
 ** final_print
 */
 
-#include "../../include/sbml.h"
+#include "../include/sbml.h"
 #include <stdio.h>
 #include <string.h>
 
