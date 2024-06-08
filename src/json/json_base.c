@@ -108,9 +108,11 @@ static int reactions_list_cond(react_t *react, char *id, char **ids)
     return 0;
 }
 
-static void single_json_react(react_t *react)
+static void single_json_react(react_t *react, char *comp_id)
 {
     printf("\t{\n");
+    if (comp_id)
+        printf("\t\t\"compartment\": \"%s\",\n", comp_id);
     printf("\t\t\"id\": \"%s\",\n", react->id);
     printf("\t\t\"name\": \"%s\",\n", react->name);
     if (react->reversible)
@@ -123,14 +125,15 @@ static void single_json_react(react_t *react)
     printf("\n");
 }
 
-void json_reactions_list(react_t *react_head, char *id, char **ids)
+void json_reactions_list(react_t *react_head, char *id, char **ids,
+    char *comp_id)
 {
     react_t *react = react_head;
 
     printf("\"listOfReactions\": [\n");
     while (react) {
         if (reactions_list_cond(react, id, ids)) {
-            single_json_react(react);
+            single_json_react(react, comp_id);
         }
         react = react->next;
     }
