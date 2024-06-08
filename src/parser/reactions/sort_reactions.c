@@ -64,3 +64,19 @@ void merge_sort_react(react_t **head_ref)
     merge_sort_react(&b);
     *head_ref = react_sorted_merge(a, b);
 }
+
+react_t *reverse_react(react_t *head)
+{
+    react_t *prev = NULL;
+    react_t *current = head;
+    react_t *next = NULL;
+
+    while (current != NULL) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    head = prev;
+    return head;
+}

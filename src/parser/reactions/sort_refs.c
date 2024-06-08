@@ -64,3 +64,19 @@ void merge_sort_refs(s_ref_t **head_ref)
     merge_sort_refs(&b);
     *head_ref = refs_sorted_merge(a, b);
 }
+
+s_ref_t *reverse_ref(s_ref_t *head)
+{
+    s_ref_t *prev = NULL;
+    s_ref_t *current = head;
+    s_ref_t *next = NULL;
+
+    while (current != NULL) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    head = prev;
+    return head;
+}

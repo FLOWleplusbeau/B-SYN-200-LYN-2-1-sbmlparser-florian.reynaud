@@ -30,6 +30,21 @@ static void sort_info(sbml_t *parser)
     }
 }
 
+static void rev_info(sbml_t *parser)
+{
+    react_t *react;
+
+    parser->comp = reverse_comp(parser->comp);
+    parser->species = reverse_species(parser->species);
+    parser->react = reverse_react(parser->react);
+    react = parser->react;
+    while (react) {
+        react->react = reverse_ref(react->react);
+        react->prod = reverse_ref(react->prod);
+        react = react->next;
+    }
+}
+
 static void free_info(sbml_t *parser)
 {
     free_comp(parser->comp);
@@ -53,7 +68,9 @@ static void print_info(sbml_t *parser)
 int get_info(sbml_t *parser)
 {
     parse_info(parser);
-    if (!parser->json)
+    if (parser->json)
+        rev_info(parser);
+    else
         sort_info(parser);
     do_search(parser);
     free_info(parser);

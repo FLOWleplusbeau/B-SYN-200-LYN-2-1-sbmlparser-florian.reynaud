@@ -64,3 +64,19 @@ void merge_sort_comp(comp_t **head_ref)
     merge_sort_comp(&b);
     *head_ref = comp_sorted_merge(a, b);
 }
+
+comp_t *reverse_comp(comp_t *head)
+{
+    comp_t *prev = NULL;
+    comp_t *current = head;
+    comp_t *next = NULL;
+
+    while (current != NULL) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    head = prev;
+    return head;
+}

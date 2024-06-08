@@ -64,3 +64,19 @@ void merge_sort_species(specie_t **head_ref)
     merge_sort_species(&b);
     *head_ref = species_sorted_merge(a, b);
 }
+
+specie_t *reverse_species(specie_t *head)
+{
+    specie_t *prev = NULL;
+    specie_t *current = head;
+    specie_t *next = NULL;
+
+    while (current != NULL) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    head = prev;
+    return head;
+}

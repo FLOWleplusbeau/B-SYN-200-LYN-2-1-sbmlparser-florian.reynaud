@@ -98,22 +98,27 @@ void free_comp(comp_t *comp_head);
 void print_comp(comp_t *comp_head);
 comp_t *get_comp_by_id(comp_t *comp_head, char *id);
 void merge_sort_comp(comp_t **head_ref);
+comp_t *reverse_comp(comp_t *head);
 
 void print_specie(specie_t *specie_head);
 void free_specie(specie_t *specie_head);
 void parse_specie(sbml_t *parser);
 void merge_sort_species(specie_t **head_ref);
+specie_t *reverse_species(specie_t *head);
 specie_t *get_specie_by_id(specie_t *specie_head, char *id);
 
 void print_ref(s_ref_t *ref_head);
 void free_ref(s_ref_t *ref_head);
 void parse_ref(react_t *react, char **base_lines, int i);
 void merge_sort_refs(s_ref_t **head_ref);
+s_ref_t *reverse_ref(s_ref_t *head);
 
 void print_react(react_t *react_head);
 void free_react(react_t *react_head);
 void parse_react(sbml_t *parser);
 react_t *get_react_by_id(react_t *react_head, char *id);
+void merge_sort_react(react_t **head_ref);
+react_t *reverse_react(react_t *head);
 
 int get_info(sbml_t *parser);
 void do_search(sbml_t *parser);
@@ -122,7 +127,6 @@ void print_species_all(sbml_t *parser);
 void print_species_in_comp(sbml_t *parser, char *comp_id);
 void print_react_specie(sbml_t *parser, char *specie_id);
 void print_react_all(sbml_t *parser, char *react_id);
-void merge_sort_react(react_t **head_ref);
 
 char **get_specie_id_by_comp(specie_t *specie_head, char *comp_id);
 char **get_react_id_by_species_id(react_t *react_head, char **s_ids);
