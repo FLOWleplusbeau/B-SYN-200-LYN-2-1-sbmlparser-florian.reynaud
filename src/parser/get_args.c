@@ -7,6 +7,15 @@
 
 #include "../../include/sbml.h"
 
+static int get_no_id(sbml_t *parser, int ac, char **av)
+{
+    if (strcmp(av[2], "-i") == 0) {
+        parser->has_flag_i = 1;
+        return 0;
+    }
+    return 84;
+}
+
 static int get_id(sbml_t *parser, int ac, char **av)
 {
     if (strcmp(av[2], "-i") == 0) {
@@ -68,7 +77,7 @@ int get_args(sbml_t *parser, int ac, char **av)
         case 2:
             return 0;
         case 3:
-            return 84;
+            return get_no_id(parser, ac, av);
         case 4:
             return get_id(parser, ac, av);
         case 5:

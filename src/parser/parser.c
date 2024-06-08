@@ -22,6 +22,7 @@ static void parser_init(sbml_t *parser)
     parser->react = NULL;
     parser->comp = NULL;
     parser->species = NULL;
+    parser->id[0] = '\0';
 }
 
 static void do_tags(sbml_t *parser)

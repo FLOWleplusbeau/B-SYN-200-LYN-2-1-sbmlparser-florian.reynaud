@@ -45,6 +45,8 @@ static int is_reaction(sbml_t *parser)
 
 static enum search_type get_search_type(sbml_t *parser)
 {
+    if (parser->id[0] == '\0')
+        return NONE;
     if (is_compartement(parser))
         return COMPARTEMENT;
     if (is_species(parser))
