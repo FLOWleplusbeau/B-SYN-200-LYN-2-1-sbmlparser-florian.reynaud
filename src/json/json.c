@@ -45,7 +45,7 @@ void json_specie(sbml_t *parser, char *id_specie)
     printf(",\n");
     json_species_list(parser->species, id_specie, NULL);
     printf(",\n");
-    json_reactions_list(parser->react, NULL, reactions_id, NULL);
+    json_reactions_list(parser->react, NULL, reactions_id, specie->comp_name);
     printf("\n}\n");
     free_word_array(reactions_id);
     free_word_array(species_id);
